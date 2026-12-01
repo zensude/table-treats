@@ -408,3 +408,17 @@
 .clear-cart-button:hover {
   background: #f7ded1;
 }
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card .product-description {
+  flex: 1;
+  margin-bottom: 16px;
+  color: #746461;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
