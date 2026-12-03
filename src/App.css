@@ -422,3 +422,66 @@
   font-weight: 400;
   line-height: 1.5;
 }
+
+.footer {
+  padding: 48px 0 32px;
+  background: #342b28;
+  color: #f7e6dc;
+}
+
+.footer-content {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer-brand {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: white;
+}
+
+.footer-text {
+  max-width: 320px;
+  margin: 0;
+  line-height: 1.6;
+  color: #d9c4ba;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-copyright {
+  width: min(1180px, calc(100% - 48px));
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(247, 230, 220, 0.2);
+  font-size: 0.85rem;
+  color: #b8a49b;
+}
+
+@media (max-width: 640px) {
+  .footer-content {
+    width: min(100% - 32px, 1180px);
+    flex-direction: column;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-copyright {
+    width: min(100% - 32px, 1180px);
+  }
+}

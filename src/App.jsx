@@ -1,6 +1,7 @@
 import ProductCard from "./ProductCard";
 import CartPanel from "./CartPanel";
 import AboutSection from "./AboutSection";
+import Footer from "./Footer";
 import products from "./data/products";
 import { useEffect, useState } from "react";
 import "./App.css";
@@ -44,7 +45,7 @@ function App() {
       ? products
       : products.filter((product) => product.category === selectedCategory);
   return (
-    <main className="app">
+    <main className="app" id="top">
       <header className="navbar">
         <a className="brand" href="/">
           Table Treats
@@ -105,6 +106,8 @@ function App() {
       </section>
 
       <AboutSection />
+
+      <Footer />
 
       {isCartOpen && (
         <CartPanel
