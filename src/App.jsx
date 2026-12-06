@@ -19,6 +19,7 @@ function loadCart() {
 
 function App() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
   const [cartItems, setCartItems] = useState(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const cartTotal = cartItems.reduce((total, item) => total + item.price, 0);
@@ -40,10 +41,15 @@ function App() {
     setCartItems([]);
   }
 
-  const filteredProducts =
-    selectedCategory === "All"
-      ? products
-      : products.filter((product) => product.category === selectedCategory);
+  const filteredProducts = products.filter((product) => {
+    const matchesCategory =
+      selectedCategory === "All" || product.category === selectedCategory;
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(searchTerm.trim().toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
   return (
     <main className="app" id="top">
       <header className="navbar">
@@ -94,6 +100,19 @@ function App() {
             </button>
           ))}
         </div>
+        <input
+          className="search-input"
+          type="search"
+          placeholder="Search treats..."
+          aria-label="Search products"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+        />
+
+        {filteredProducts.length === 0 && (
+          <p className="no-results">No treats found. Try another search.</p>
+        )}
+
         <div className="product-grid">
           {filteredProducts.map((product) => (
             <ProductCard
