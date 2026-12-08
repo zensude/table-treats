@@ -6,16 +6,21 @@ Table Treats is a frontend project designed to practice React fundamentals, reus
 
 ## Features
 
-- Responsive navigation
-- Hero section
-- Product menu
-- Reusable `ProductCard` component
-- Savory and sweet product categories
-- Responsive layout for mobile screens
+- Responsive navigation and hero section
+- Product menu with descriptions
+- Category filters (All, Savory, Sweet)
+- Product search
+- Shopping cart with item count and total price
+- Slide-in cart panel with quantity controls
+- Cart saved in `localStorage`, so it stays after a page refresh
+- Clear cart button
+- About us section
+- Footer with quick links
+- Responsive layout for mobile, tablet and desktop screens
 
 ## Tech Stack
 
-- React
+- React (`useState`, `useEffect`)
 - JavaScript
 - CSS
 - Vite
@@ -24,9 +29,15 @@ Table Treats is a frontend project designed to practice React fundamentals, reus
 
 ```text
 src/
+├── data/
+│   └── products.js
+├── AboutSection.jsx
 ├── App.jsx
 ├── App.css
+├── CartPanel.jsx
+├── Footer.jsx
 ├── index.css
+├── main.jsx
 └── ProductCard.jsx
 ```
 
@@ -48,7 +59,7 @@ Then open the local development URL shown in the terminal.
 
 ## Project Goal
 
-The goal of Table Treats is to practice building a React application while learning how components, props, JavaScript, CSS, and Git work together.
+The goal of Table Treats is to practice building a React application while learning how components, props, state, JavaScript, CSS, and Git work together.
 
 ## Status
 
