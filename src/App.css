@@ -513,3 +513,8 @@
   margin: 32px 0 0;
   color: #746461;
 }
+
+.add-to-cart-button.added,
+.add-to-cart-button.added:hover {
+  background: #5b7f4f;
+}
