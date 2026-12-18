@@ -1,4 +1,20 @@
+import { useEffect } from "react";
+
 function CartPanel({ items, total, onAdd, onRemove, onClear, onClose }) {
+    useEffect(() => {
+        function handleKeyDown(event) {
+            if (event.key === "Escape") {
+                onClose();
+            }
+        }
+
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [onClose]);
+
     const groupedItems = [];
 
     items.forEach((item) => {
