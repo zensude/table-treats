@@ -518,3 +518,20 @@
 .add-to-cart-button.added:hover {
   background: #5b7f4f;
 }
+
+.sort-select {
+  display: block;
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  border: 1px solid #e5c8bb;
+  border-radius: 999px;
+  background: white;
+  color: #342b28;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.sort-select:focus {
+  outline: 2px solid #a94e38;
+  outline-offset: 2px;
+}

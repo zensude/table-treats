@@ -20,6 +20,7 @@ function loadCart() {
 function App() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
+  const [sortOrder, setSortOrder] = useState("default");
   const [cartItems, setCartItems] = useState(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const cartTotal = cartItems.reduce((total, item) => total + item.price, 0);
@@ -49,6 +50,12 @@ function App() {
       .includes(searchTerm.trim().toLowerCase());
 
     return matchesCategory && matchesSearch;
+  });
+
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    if (sortOrder === "low") return a.price - b.price;
+    if (sortOrder === "high") return b.price - a.price;
+    return 0;
   });
   return (
     <main className="app" id="top">
@@ -109,12 +116,23 @@ function App() {
           onChange={(event) => setSearchTerm(event.target.value)}
         />
 
+        <select
+          className="sort-select"
+          aria-label="Sort products"
+          value={sortOrder}
+          onChange={(event) => setSortOrder(event.target.value)}
+        >
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+
         {filteredProducts.length === 0 && (
           <p className="no-results">No treats found. Try another search.</p>
         )}
 
         <div className="product-grid">
-          {filteredProducts.map((product) => (
+          {sortedProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
