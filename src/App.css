@@ -535,3 +535,41 @@
   outline: 2px solid #a94e38;
   outline-offset: 2px;
 }
+
+.faq-section {
+  padding: 0 24px 100px;
+  text-align: center;
+}
+
+.faq-section h2 {
+  margin: 0;
+  color: #342b28;
+  font-size: 2.4rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin: 32px auto 0;
+  text-align: left;
+}
+
+.faq-item {
+  padding: 18px 22px;
+  border: 1px solid #e5c8bb;
+  border-radius: 16px;
+  background: white;
+}
+
+.faq-item summary {
+  color: #342b28;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin: 12px 0 0;
+  color: #746461;
+  line-height: 1.6;
+}

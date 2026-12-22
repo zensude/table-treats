@@ -1,6 +1,7 @@
 import ProductCard from "./ProductCard";
 import CartPanel from "./CartPanel";
 import AboutSection from "./AboutSection";
+import FaqSection from "./FaqSection";
 import Footer from "./Footer";
 import products from "./data/products";
 import { useEffect, useState } from "react";
@@ -67,6 +68,7 @@ function App() {
         <nav className="nav-links">
           <a href="#menu">Menu</a>
           <a href="#about">About us</a>
+          <a href="#faq">FAQ</a>
         </nav>
 
         <button
@@ -143,6 +145,8 @@ function App() {
       </section>
 
       <AboutSection />
+
+      <FaqSection />
 
       <Footer />
 
