@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import DeliveryProgress from "./DeliveryProgress";
 
 function CartPanel({ items, total, onAdd, onRemove, onClear, onClose }) {
     useEffect(() => {
@@ -47,6 +48,7 @@ function CartPanel({ items, total, onAdd, onRemove, onClear, onClose }) {
                         ×
                     </button>
                 </div>
+                <DeliveryProgress total={total} />
 
                 {groupedItems.length === 0 ? (
                     <p className="cart-empty">Your cart is empty.</p>

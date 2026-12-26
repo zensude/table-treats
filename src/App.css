@@ -573,3 +573,31 @@
   color: #746461;
   line-height: 1.6;
 }
+
+.delivery-progress {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7e6dc;
+}
+
+.delivery-progress p {
+  margin: 0 0 10px;
+  color: #7a3d2c;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.delivery-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: white;
+}
+
+.delivery-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #5b7f4f;
+  transition: width 0.3s ease;
+}
