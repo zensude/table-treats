@@ -601,3 +601,29 @@
   background: #5b7f4f;
   transition: width 0.3s ease;
 }
+
+.product-card {
+  position: relative;
+}
+
+.favorite-button {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #a94e38;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.favorite-button:hover {
+  transform: scale(1.15);
+}
+
+.category-filters {
+  flex-wrap: wrap;
+}

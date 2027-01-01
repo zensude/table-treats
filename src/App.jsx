@@ -24,6 +24,7 @@ function App() {
   const [sortOrder, setSortOrder] = useState("default");
   const [cartItems, setCartItems] = useState(loadCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState([]);
   const cartTotal = cartItems.reduce((total, item) => total + item.price, 0);
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
@@ -42,10 +43,19 @@ function App() {
   function clearCart() {
     setCartItems([]);
   }
+  function toggleFavorite(productId) {
+    if (favoriteIds.includes(productId)) {
+      setFavoriteIds(favoriteIds.filter((id) => id !== productId));
+    } else {
+      setFavoriteIds([...favoriteIds, productId]);
+    }
+  }
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
-      selectedCategory === "All" || product.category === selectedCategory;
+      selectedCategory === "All" ||
+      product.category === selectedCategory ||
+      (selectedCategory === "Favorites" && favoriteIds.includes(product.id));
     const matchesSearch = product.name
       .toLowerCase()
       .includes(searchTerm.trim().toLowerCase());
@@ -98,7 +108,7 @@ function App() {
 
         <h2>Made to share, made with care.</h2>
         <div className="category-filters">
-          {["All", "Savory", "Sweet"].map((category) => (
+          {["All", "Savory", "Sweet", "Favorites"].map((category) => (
             <button
               key={category}
               type="button"
@@ -155,6 +165,8 @@ function App() {
           items={cartItems}
           total={cartTotal}
           onAdd={addToCart}
+          isFavorite={favoriteIds.includes(product.id)}
+          onToggleFavorite={toggleFavorite}
           onRemove={removeFromCart}
           onClear={clearCart}
           onClose={() => setIsCartOpen(false)}
